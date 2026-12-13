@@ -1,0 +1,1 @@
+export default [{files:['server/src/**/*.js','client/src/**/*.jsx'],languageOptions:{ecmaVersion:'latest',sourceType:'module',parserOptions:{ecmaFeatures:{jsx:true}}},rules:{'no-undef':'off','no-unused-vars':'off'}}];

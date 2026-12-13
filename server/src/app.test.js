@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import request from 'supertest';import {app} from './app.js';
+test('protected resource and reservation endpoints reject guests',async()=>{for(const [method,path] of [['get','/api/resources'],['post','/api/reservations'],['get','/api/dashboard']]){const r=await request(app)[method](path);assert.equal(r.status,401);assert.equal(typeof r.body.error.message,'string')}});

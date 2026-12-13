@@ -1,0 +1,5 @@
+import 'dotenv/config';import bcrypt from 'bcryptjs';import {pool,transaction} from './pool.js';import {normalizeEmail} from '../rules.js';
+const email=normalizeEmail(process.env.BOOTSTRAP_STAFF_EMAIL),password=process.env.BOOTSTRAP_STAFF_PASSWORD,fullName=process.env.BOOTSTRAP_STAFF_NAME;
+const domain=process.env.CAMPUS_EMAIL_DOMAIN||'campus.edu.ph';
+if(!email.endsWith('@'+domain)||!password||password.length<12||!fullName||fullName.trim().length<2)throw new Error('Set BOOTSTRAP_STAFF_EMAIL (campus domain), BOOTSTRAP_STAFF_PASSWORD (12+ characters), and BOOTSTRAP_STAFF_NAME.');
+try{await transaction(async c=>{await c.query('SELECT pg_advisory_xact_lock(840172)');const count=await c.query("SELECT count(*)::int AS n FROM users WHERE role='Staff'");if(count.rows[0].n!==0)throw new Error('A Staff account already exists. Bootstrap is only for the first Staff account.');const hash=await bcrypt.hash(password,12);await c.query('INSERT INTO users(full_name,email,password_hash,role) VALUES($1,$2,$3,$4)',[fullName.trim(),email,hash,'Staff'])});console.log('Initial Staff account created. Remove bootstrap values from the environment.')}finally{await pool.end()}

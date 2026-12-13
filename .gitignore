@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+.env
+pdf-extracted.txt
+wireframe-*.png
+playwright-report/
+test-results/
